@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新田真劍佑 (Mackenyu) 索隆備戰訓練課表</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        zoro: {
+                            dark: '#0B1120',
+                            card: '#111827',
+                            surface: '#1E293B',
+                            green: '#10B981',
+                            greenDark: '#059669',
+                            gold: '#F59E0B',
+                            goldDark: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white pb-24">
+
+    <!-- 頂部導覽與標題區 -->
+    <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- 索隆三刀流意象 SVG 圖示 -->
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/30 shrink-0">
+                        <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span id="headerBadge1" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">One Piece S2</span>
+                            <span id="headerBadge2" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Coach Lloyd Naicker</span>
+                        </div>
+                        <h1 id="headerRoutineTitle" class="text-base sm:text-xl font-black tracking-tight text-white mt-0.5 truncate">
+                            新田真劍佑 索隆備戰訓練課表
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- 頂部功能按鈕群 -->
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+                    <!-- 編輯模式切換按鈕 -->
+                    <button id="toggleEditModeBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold border border-emerald-500/30 transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        <span id="editModeLabel">編輯菜單：關</span>
+                    </button>
+
+                    <!-- 備份 / 匯入按鈕 -->
+                    <button onclick="openBackupModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-all active:scale-95" title="匯出或匯入課表">
+                        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                        </svg>
+                        <span>備份/還原</span>
+                    </button>
+
+                    <!-- 訓練原則展開按鈕 -->
+                    <button id="togglePrinciplesBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold border border-amber-500/30 transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="hidden sm:inline">訓練原則</span>
+                        <svg id="principlesChevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 可收合的核心原則面板 -->
+            <div id="principlesPanel" class="hidden mt-3 pt-3 border-t border-slate-800 text-xs sm:text-sm space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Rest/Pause 說明 -->
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-emerald-500/25">
+                        <h3 class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Rest/Pause 休息暫停訓練法 (Day 1–4 適用)
+                        </h3>
+                        <ol class="list-decimal list-inside text-slate-300 space-y-1 text-xs leading-relaxed">
+                            <li><strong class="text-white">第 1 階段</strong>：做到最大極限次數（約 <span class="text-amber-400 font-bold">15 次</span>）。</li>
+                            <li><strong class="text-white">極短暫停</strong>：原地休息 <span class="text-emerald-400 font-bold">20 秒</span>。</li>
+                            <li><strong class="text-white">第 2 階段</strong>：保持完美姿勢再次做到極限（約 <span class="text-amber-400 font-bold">5–8 次</span>）。</li>
+                            <li><strong class="text-white">組間恢復</strong>：進行 <span class="text-emerald-400 font-bold">2 分鐘</span> 完整休息（重複 3–4 組）。</li>
+                        </ol>
+                    </div>
+                    <!-- 動作鐵律 -->
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-amber-500/25">
+                        <h3 class="font-bold text-amber-400 flex items-center gap-1.5 mb-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            教練動作鐵律 & 特技保護原則
+                        </h3>
+                        <ul class="list-disc list-inside text-slate-300 space-y-1 text-xs leading-relaxed">
+                            <li><strong class="text-white">全程持續張力</strong>：頂端絕不鎖死關節，底部絕不放鬆死懸。</li>
+                            <li><strong class="text-white">拒絕 Ego Lifting</strong>：嚴禁甩動、借力或反彈，離心下降必須緩慢受控。</li>
+                            <li><strong class="text-white">保護特技表現</strong>：真劍佑親自上陣打鬥與劍術，避開易導致關節撞擊或過度緊繃的動作。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 內建組間 & Rest/Pause 倒數計時器列 -->
+        <div id="timerBar" class="bg-slate-950 border-t border-slate-800/80 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <!-- 計時器數字顯示與控制 -->
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700/80">
+                        <span id="timerStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                        <span id="timerDisplay" class="font-mono text-xl sm:text-2xl font-extrabold text-white tracking-wider">00:20</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="timerStartPauseBtn" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-950 transition-all active:scale-95 flex items-center gap-1">
+                            <svg id="playIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                            <svg id="pauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
+                            <span id="timerBtnLabel">開始</span>
+                        </button>
+                        <button id="timerResetBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all active:scale-95" title="重設計時器">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 快速預設時間按鈕 -->
+                <div class="flex items-center gap-1.5 overflow-x-auto py-0.5 max-w-full">
+                    <button onclick="setTimerPreset(20, 'Rest/Pause 20秒')" class="preset-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold whitespace-nowrap transition-all active:scale-95">
+                        20秒 <span class="hidden sm:inline font-normal opacity-80">(暫停)</span>
+                    </button>
+                    <button onclick="setTimerPreset(90, '單臂交替 90秒')" class="preset-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold whitespace-nowrap transition-all active:scale-95">
+                        90秒 <span class="hidden sm:inline font-normal opacity-75">(單臂)</span>
+                    </button>
+                    <button onclick="setTimerPreset(120, '組間休息 2分鐘')" class="preset-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold whitespace-nowrap transition-all active:scale-95">
+                        2分鐘 <span class="hidden sm:inline font-normal opacity-80">(組間)</span>
+                    </button>
+                    <button onclick="setTimerPreset(210, '腿部重訓 3分30秒')" class="preset-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold whitespace-nowrap transition-all active:scale-95">
+                        3分30秒 <span class="hidden sm:inline font-normal opacity-75">(練腿)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-4xl mx-auto px-4 pt-5">
+
+        <!-- 多份課表切換與管理列 -->
+        <section class="mb-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-3.5 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                    <span class="text-xs font-extrabold text-emerald-400 shrink-0 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        目前課表：
+                    </span>
+                    <select id="routineSelector" onchange="switchRoutine(this.value)"
+                        class="flex-1 min-w-0 bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white outline-none cursor-pointer">
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="openCreateRoutineModal()" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-950/60 transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" /></svg>
+                        <span>新增課表</span>
+                    </button>
+                    <button onclick="openEditRoutineModal()" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 text-xs font-bold transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <span>修改/管理此課表</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 編輯模式提示橫幅 -->
+        <div id="editModeBanner" class="hidden mb-4 bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-amber-300 text-xs sm:text-sm font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                <span>已進入「編輯菜單模式」：可新增/刪除/調整訓練日順序、修改肌群分類，以及增減或複製訓練動作。</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openResetDefaultModal()" class="px-3 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 text-xs font-bold transition-all active:scale-95">
+                    匯入索隆預設課表
+                </button>
+                <button onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all active:scale-95">
+                    完成編輯
+                </button>
+            </div>
+        </div>
+
+        <!-- Day 分頁導覽列 (動態渲染以支援新增/刪除訓練日) -->
+        <nav id="dayTabsContainer" aria-label="訓練日切換" class="flex items-stretch gap-1.5 sm:gap-2 overflow-x-auto pb-2 mb-4">
+            <!-- 由 JavaScript 動態渲染 -->
+        </nav>
+
+        <!-- 當日標題與進度條卡片 -->
+        <section class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-xl mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="dayBadge" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-extrabold border border-emerald-500/30">DAY 1</span>
+                        <span id="dayMethodTag" class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-bold border border-amber-500/25">Rest/Pause 休息暫停法</span>
+                    </div>
+                    <h2 id="dayTitle" class="text-xl sm:text-2xl font-black text-white mt-1.5">胸部、小腿與腹肌</h2>
+                    <p id="daySubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Chest, Calves & Abs</p>
+
+                    <!-- 編輯模式：當日控制列 -->
+                    <div id="dayEditControls" class="hidden flex flex-wrap items-center gap-1.5 mt-3">
+                        <button id="moveDayLeftBtn" onclick="moveDay(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-slate-200 text-xs font-bold transition-all">
+                            ← 前移一天
+                        </button>
+                        <button id="moveDayRightBtn" onclick="moveDay(1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-slate-200 text-xs font-bold transition-all">
+                            後移一天 →
+                        </button>
+                        <button onclick="openDayInfoModal()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition-all active:scale-95 flex items-center gap-1">
+                            ✎ 編輯當日標題/暖身
+                        </button>
+                        <button onclick="duplicateCurrentDay()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition-all active:scale-95">
+                            ❐ 複製此訓練日
+                        </button>
+                        <button id="deleteDayBtn" onclick="confirmDeleteCurrentDay()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition-all active:scale-95">
+                            ✕ 刪除此訓練日
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
+                    <div class="text-right">
+                        <span id="progressText" class="text-sm sm:text-base font-black text-emerald-400">0 / 12 完成</span>
+                        <p class="text-[11px] text-slate-400">點擊卡片左側勾選進度</p>
+                    </div>
+                    <button id="resetDayBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-500/40 text-xs font-bold transition-all active:scale-95">
+                        重置今日進度
+                    </button>
+                </div>
+            </div>
+
+            <!-- 進度條 -->
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- 當日暖身與特殊準備區塊 -->
+            <div id="warmupBox" class="mt-4 bg-slate-950/70 rounded-xl p-3.5 border border-slate-800/90">
+                <div class="flex items-start gap-2.5">
+                    <div class="p-1.5 rounded-lg bg-amber-500/15 text-amber-400 shrink-0 mt-0.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                        </svg>
+                    </div>
+                    <div class="text-xs sm:text-sm">
+                        <h3 class="font-bold text-amber-300 mb-1">當日暖身與準備重點 (Warm-Up & Prep)</h3>
+                        <p id="warmupText" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 編輯模式：新增訓練動作大按鈕 -->
+        <div id="addExerciseTopBar" class="hidden mb-5">
+            <button onclick="openExerciseModal()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 border-2 border-dashed border-emerald-500/60 text-emerald-300 font-extrabold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" /></svg>
+                <span>在 Day <span id="addBtnDayNum">1</span> 新增訓練動作</span>
+            </button>
+        </div>
+
+        <!-- 動作清單容器 -->
+        <div id="exercisesContainer" class="space-y-6">
+            <!-- 由 JavaScript 動態渲染 -->
+        </div>
+
+    </main>
+
+    <!-- 自訂通用確認彈窗 -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+            <h3 id="confirmModalTitle" class="text-lg font-bold text-white mb-2">確認操作</h3>
+            <p id="confirmModalDesc" class="text-sm text-slate-300 mb-5 leading-relaxed"></p>
+            <div class="flex justify-end gap-2.5">
+                <button id="cancelConfirmBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                    取消
+                </button>
+                <button id="executeConfirmBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-950 transition-all">
+                    確認
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增課表彈窗 (Create Routine Modal) -->
+    <div id="createRoutineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-lg font-black text-white">新增訓練課表</h3>
+                <button onclick="closeCreateRoutineModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <form id="createRoutineForm" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">新課表名稱 <span class="text-rose-400">*</span></label>
+                    <input type="text" id="newRoutineNameInput" required placeholder="例如：推拉腿 3 日增肌課表 / 居家徒手課表"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">左上標籤 1 (選填)</label>
+                        <input type="text" id="newRoutineBadge1Input" placeholder="例如：Hypertrophy"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-emerald-300 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">左上標籤 2 (選填)</label>
+                        <input type="text" id="newRoutineBadge2Input" placeholder="例如：My Plan"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-amber-300 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">課表建立方式</label>
+                    <select id="newRoutineSourceSelect" onchange="toggleBlankDaysInput()"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                        <option value="blank">建立全新空白課表（自訂天數）</option>
+                        <option value="clone">複製「目前課表」來修改</option>
+                        <option value="zoro">從「索隆 5 日預設課表」複製一份</option>
+                    </select>
+                </div>
+
+                <div id="blankDaysCountWrapper">
+                    <label class="block text-xs font-bold text-slate-300 mb-1">預設訓練天數 (1–7 天)</label>
+                    <input type="number" id="newRoutineDaysCountInput" min="1" max="7" value="3"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">建立空白課表後會自動開啟編輯模式，方便你馬上新增每日動作。</p>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-800">
+                    <button type="button" onclick="closeCreateRoutineModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                        取消
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition-all">
+                        建立課表
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 修改/管理目前課表彈窗 (Edit Routine Modal) -->
+    <div id="editRoutineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-lg font-black text-white">修改與管理目前課表</h3>
+                <button onclick="closeEditRoutineModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <form id="editRoutineForm" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">課表名稱 <span class="text-rose-400">*</span></label>
+                    <input type="text" id="editRoutineNameInput" required
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">左上標籤 1</label>
+                        <input type="text" id="editRoutineBadge1Input"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-emerald-300 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">左上標籤 2</label>
+                        <input type="text" id="editRoutineBadge2Input"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-amber-300 outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="duplicateCurrentRoutine()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 text-xs font-bold transition-all">
+                            ❐ 複製一份此課表
+                        </button>
+                        <button type="button" id="deleteRoutineBtn" onclick="confirmDeleteCurrentRoutine()" class="px-3 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/40 text-xs font-bold transition-all">
+                            ✕ 刪除此課表
+                        </button>
+                    </div>
+                    <div class="flex gap-2 ml-auto">
+                        <button type="button" onclick="closeEditRoutineModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                            取消
+                        </button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition-all">
+                            儲存修改
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 編輯/新增 動作彈窗 (Exercise Modal) -->
+    <div id="exerciseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 id="exerciseModalTitle" class="text-lg font-black text-white">新增訓練動作</h3>
+                <button onclick="closeExerciseModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <form id="exerciseForm" class="space-y-3.5">
+                <input type="hidden" id="editExId">
+                <input type="hidden" id="editExOrigGroup">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">肌群分類 / 區塊名稱 <span class="text-rose-400">*</span></label>
+                    <input type="text" id="exGroupInput" list="existingGroupsList" required placeholder="例如：胸部訓練 (Chest) 或 腹肌訓練 (Abs)"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                    <datalist id="existingGroupsList"></datalist>
+                    <p class="text-[11px] text-slate-400 mt-1">可從下拉選單選擇現有分類，或直接輸入新分類名稱建立新區塊。</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">動作中文名稱 <span class="text-rose-400">*</span></label>
+                        <input type="text" id="exNameZhInput" required placeholder="例如：上斜啞鈴臥推"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">英文名稱 / 備註副標</label>
+                        <input type="text" id="exNameEnInput" placeholder="例如：Incline Dumbbell Press"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">組數與次數目標 <span class="text-rose-400">*</span></label>
+                    <input type="text" id="exSetsRepsInput" required placeholder="例如：4 組 × 12 次 或 4 正式組 (Rest/Pause)"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-amber-300 font-bold outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">動作要領與發力技巧（每行一條重點）</label>
+                    <textarea id="exCuesInput" rows="4" placeholder="輸入發力重點，按 Enter 換行可自動分成多條重點提示..."
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-800">
+                    <button type="button" onclick="closeExerciseModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                        取消
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition-all">
+                        儲存動作
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 編輯肌群分類名稱彈窗 (Group Rename Modal) -->
+    <div id="groupRenameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-lg font-black text-white">修改肌群分類名稱</h3>
+                <button onclick="closeGroupRenameModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <form id="groupRenameForm" class="space-y-4">
+                <input type="hidden" id="renameGroupIndex">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">分類名稱 <span class="text-rose-400">*</span></label>
+                    <input type="text" id="renameGroupInput" required
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div class="flex justify-end gap-2.5">
+                    <button type="button" onclick="closeGroupRenameModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                        取消
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all">
+                        儲存名稱
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 編輯當日標題與暖身資訊彈窗 (Day Info Modal) -->
+    <div id="dayInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-lg font-black text-white">編輯 Day <span id="dayInfoModalNum">1</span> 訓練日資訊</h3>
+                <button onclick="closeDayInfoModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <form id="dayInfoForm" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">分頁簡稱 (顯示於上方按鈕) <span class="text-rose-400">*</span></label>
+                        <input type="text" id="dayTabLabelInput" required maxlength="12" placeholder="例如：胸・小腿・腹"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">訓練法標籤</label>
+                        <input type="text" id="dayMethodTagInput" placeholder="例如：4 組正式組・Rest/Pause"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-amber-300 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">當日主標題 <span class="text-rose-400">*</span></label>
+                    <input type="text" id="dayTitleInput" required placeholder="例如：胸部、小腿與腹肌"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">副標題 / 英文對照</label>
+                    <input type="text" id="daySubtitleInput" placeholder="例如：Chest, Calves & Abs"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">當日暖身與準備重點</label>
+                    <textarea id="dayWarmupInput" rows="3" placeholder="輸入當日暖身組數或拉伸注意事項..."
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-800">
+                    <button type="button" onclick="closeDayInfoModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                        取消
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition-all">
+                        儲存設定
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JSON 備份 / 還原彈窗 (Backup & Import Modal) -->
+    <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-lg font-black text-white">課表備份與跨裝置還原 (JSON)</h3>
+                <button onclick="closeBackupModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-xs sm:text-sm">
+                <p class="text-slate-300 leading-relaxed">
+                    所有自訂課表與重量筆記都會自動儲存在目前瀏覽器中。你也可以透過下方複製或匯入 JSON 代碼，將所有課表同步到手機或分享給朋友。
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copyWorkoutJson()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                        複製 JSON
+                    </button>
+                    <button onclick="downloadWorkoutJson()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        下載備份檔
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5">課表 JSON 資料內容（支援貼入全部課表或單份課表 JSON）：</label>
+                    <textarea id="backupJsonTextarea" rows="6" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-3 font-mono text-xs text-emerald-300 outline-none"></textarea>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-800">
+                    <div class="flex gap-2">
+                        <button onclick="importWorkoutJson('append')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-all active:scale-95">
+                            匯入並新增為課表
+                        </button>
+                        <button onclick="importWorkoutJson('overwrite')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all active:scale-95">
+                            覆蓋目前全部資料
+                        </button>
+                    </div>
+                    <button onclick="closeBackupModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all">
+                        關閉
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示訊息 Toast -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-emerald-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="toastMessage" class="text-xs sm:text-sm font-bold">提示訊息</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 預設新田真劍佑 5 日訓練課表資料庫
+        // ==========================================
+        const DEFAULT_WORKOUT_DAYS = [
+            {
+                id: "day_1",
+                tabLabel: "胸・小腿・腹",
+                title: "胸部、小腿與腹肌",
+                subtitle: "Chest, Calves & Abs",
+                methodTag: "4 組正式組・Rest/Pause 休息暫停法",
+                warmup: "每個動作先進行 2–3 組漸進熱身組，接著執行 4 組正式組（Rest/Pause：做到極限約15次 → 休20秒 → 再做5–8次 → 組間休2分鐘）。安全永遠是第一考量，全力刺激目標肌群並保持完美姿勢。",
+                groups: [
+                    {
+                        groupName: "胸部訓練 (Chest)",
+                        exercises: [
+                            {
+                                id: "d1_ex1",
+                                nameZh: "30° 斜板啞鈴臥推",
+                                nameEn: "30° Incline Dumbbell Press",
+                                setsReps: "2–3 熱身 + 4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "目標肌群：針對中上胸部肌肉進行深度刺激。",
+                                    "全程控制啞鈴下放深度，頂端保持胸肌張力不鎖死手肘。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex2",
+                                nameZh: "45° 斜板啞鈴臥推",
+                                nameEn: "45° Incline Dumbbell Press",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "目標肌群：專注於上胸頂部，幫助上胸輪廓更突出。",
+                                    "在鎖骨下方創造出清晰的肌肉分離度與厚實感。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex3",
+                                nameZh: "平板史密斯臥推",
+                                nameEn: "Flat Smith Press",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "目標肌群：鍛鍊整個胸大肌，利用固定軌跡進行更完整的行程以增加厚度。",
+                                    "抓握距離、下放深度與持續張力是此動作最關鍵的細節。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex4",
+                                nameZh: "15° 飛鳥（不要開太寬）",
+                                nameEn: "15° Fly (Not Too Wide)",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "有助於增加內側胸肌厚度，展開角度切勿過寬以免拉傷肩前側。",
+                                    "整個動作過程中必須維持肌肉張力——肘部絕不鎖死，且頂端與底部皆不休息。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex5",
+                                nameZh: "高位纜線飛鳥（向下壓）",
+                                nameEn: "High Cable Flys (Pressing Downward)",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "孤立鍛鍊胸大肌外側與下緣輪廓。",
+                                    "嚴禁使用爆發力借力甩動——只需維持受控的張力與緩慢的離心回放。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex6",
+                                nameZh: "加重雙槓體撐",
+                                nameEn: "Weighted Dips",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "此動作需要極高精準度，會對肩關節造成相當壓力並拉伸二頭肌肌腱。",
+                                    "絕對不要在頂端鎖死手肘，也不要在底部休息；靠硬蹭或甩上去只會欺騙自己。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "小腿訓練 (Calves — 水平倒立蹬腿機三變體)",
+                        exercises: [
+                            {
+                                id: "d1_ex7",
+                                nameZh: "內側小腿重點（大拇趾用力）",
+                                nameEn: "Inner Calf Focus (Pressure on Big Toe)",
+                                setsReps: "左10次 → 右10次 → 休10秒 → 雙腳10–12次",
+                                cues: [
+                                    "使用水平倒立蹬腿機（Horizontal Leg Press），將重心放在大拇趾球部發力。",
+                                    "連續執行：左腳 10 次 → 右腳 10 次 → 休息 10 秒 → 雙腳同時 10–12 次。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex8",
+                                nameZh: "外側小腿重點（小趾用力）",
+                                nameEn: "Outer Calf Focus (Pressure on Little Toes)",
+                                setsReps: "左10次 → 右10次 → 休10秒 → 雙腳10–12次",
+                                cues: [
+                                    "採用與內側相同的組數結構，將注意力與發力點轉移至小趾外側。",
+                                    "全程保持緩慢孤立收縮，底部充分伸展但不彈震。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex9",
+                                nameZh: "全小腿激活",
+                                nameEn: "Full Calf Activation",
+                                setsReps: "單腳各10次 → 雙腳頂峰維持5秒 + 10次",
+                                cues: [
+                                    "單腳：左右腳各做 10 次完整行程。",
+                                    "雙腳：墊高至最高點頂峰收縮維持 5 秒，接著立刻再做 10 次。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "腹肌訓練 (Abs — 每日收尾核心)",
+                        exercises: [
+                            {
+                                id: "d1_ex10",
+                                nameZh: "BOSU 半圓平衡球仰臥起坐",
+                                nameEn: "Bosu Sit-Ups",
+                                setsReps: "3–4 組・強調頂峰張力",
+                                cues: [
+                                    "利用半圓平衡球增加下背延伸幅度，專注於腹直肌捲曲收縮。",
+                                    "可將手指輕觸腹肌感受發力，最大化肌肉張力與激活度。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex11",
+                                nameZh: "交替仰臥起坐",
+                                nameEn: "Alternating Sit-Ups",
+                                setsReps: "3–4 組・兩側核心",
+                                cues: [
+                                    "起身時左右交替轉體，精準鍛鍊核心肌群兩側（腹內外斜肌）。"
+                                ]
+                            },
+                            {
+                                id: "d1_ex12",
+                                nameZh: "雙腳夾啞鈴舉腿",
+                                nameEn: "Leg Raises with 2–4 kg Dumbbell",
+                                setsReps: "3–4 組・夾 2–4 kg 啞鈴",
+                                cues: [
+                                    "雙腳夾住 2–4 公斤啞鈴增加下腹負荷。",
+                                    "關鍵只有三個字：張力、張力、還是張力！一旦下放時腰部離地或失去張力，動作就失去效果。"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "day_2",
+                tabLabel: "背・前臂・腹",
+                title: "背部、前臂與腹肌",
+                subtitle: "Back, Forearms & Abs",
+                methodTag: "Rest/Pause 休息暫停法",
+                warmup: "先進行背闊肌拉伸以增加血液循環，接著放鬆上肩與斜方肌降低代償，最後用彈力帶暖身肩袖與後三角肌（若跳過此步，背闊與後三角肌腱附近易產生肌筋膜結節）。",
+                groups: [
+                    {
+                        groupName: "背部訓練 (Back)",
+                        exercises: [
+                            {
+                                id: "d2_ex1",
+                                nameZh: "裝片式下拉機",
+                                nameEn: "Lat Pulldown (Plate Loaded)",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "完全伸展時背闊肌仍需微幅收縮——絕不能直接死懸在握把上。",
+                                    "雙手應像「鉤子」一樣掛住握把，切勿死捏，否則前臂會比背闊肌更早力竭。",
+                                    "緩慢下拉至底部擠壓下背闊，動作流暢不猛拉或停頓。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex2",
+                                nameZh: "裝片式坐姿划船（窄握對握）",
+                                nameEn: "Seated Row (Plate Loaded – Closed Hammer Grip)",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "座椅調整至動作底部時握把對齊背闊肌中段；手握位置略低於中間且不死捏。",
+                                    "完全收縮時將雙肘盡量往後拉，達到背闊肌最大參與後受控慢放。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex3",
+                                nameZh: "直握反抓坐姿划船（同機台）",
+                                nameEn: "Reverse Straight Handle Grip Seated Row",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "原則與上一動作相同，但前推時手臂不應完全伸直，否則二頭肌會接管動作。",
+                                    "此動作專門增加背闊肌下沿厚度，打造經典的「聖誕樹」背部線條。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex4",
+                                nameZh: "俯身槓鈴划船",
+                                nameEn: "Bent Over Barbell Row",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "務必佩戴護腰腰帶支撐核心；視線稍微朝上避免圓背壓迫下背。",
+                                    "握距不要超過肩寬（防二頭與後三角代償），底端不放鬆，將槓鈴拉向肚臍並擠壓背闊。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex5",
+                                nameZh: "單臂啞鈴划船",
+                                nameEn: "Single Dumbbell Row",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "眼睛看向前下方，保持身體與背部水平並防止過度拱背。",
+                                    "拉起時手肘緊貼身體並遠離肩膀（手肘外展易傷肩袖），離心下放全程保持背闊收縮。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex6",
+                                nameZh: "V型窄握高位下拉（跪姿）",
+                                nameEn: "Close-Grip V Handle Lat Pulldown (Kneeling)",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "跪在座椅後方的地面上進行此變體，能為背闊肌中上段建立極佳厚度。",
+                                    "維持受控動作、持續張力與強烈頂峰收縮。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex7",
+                                nameZh: "自製低位划船（收尾動作）",
+                                nameEn: "Low Row (Finisher)",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "使用繩索機底部滑輪接 V 型握把，拉至完全收縮時位置應「略高於肚臍」。",
+                                    "極佳的收尾充血動作，為中上背增添厚度同時對下背零壓力。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "前臂訓練 (Forearms)",
+                        exercises: [
+                            {
+                                id: "d2_ex8",
+                                nameZh: "腕彎舉三合組",
+                                nameEn: "Wrist Curls Tri-Set",
+                                setsReps: "10 手指彎舉 → 12 腕彎舉 → 8–12 身後腕彎舉",
+                                cues: [
+                                    "坐在椅凳上雙臂置於兩腿間：先做 10 次手指彎舉 → 不休息直接 12 次完整腕彎舉。",
+                                    "緊接著站起進行「身後腕彎舉（Behind-the-Back Wrist Curls）」直到力竭（約 8–12 次）。"
+                                ]
+                            },
+                            {
+                                id: "d2_ex9",
+                                nameZh: "反向腕彎舉二合組",
+                                nameEn: "Reverse Wrist Curls Superset",
+                                setsReps: "站姿旋轉反向彎舉 → 不休接坐姿短行程",
+                                cues: [
+                                    "小心操作預防網球肘：先做站姿反向腕彎舉，拉到一半高度時將手腕完全轉向頂部，下放時緩慢轉回。",
+                                    "不休息，立刻坐下進行短行程反向腕彎舉完成該組。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "腹肌訓練 (Abs)",
+                        exercises: [
+                            {
+                                id: "d2_ex10",
+                                nameZh: "BOSU 半圓平衡球仰臥起坐",
+                                nameEn: "Bosu Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["專注腹肌捲曲收縮，最大化核心張力。"]
+                            },
+                            {
+                                id: "d2_ex11",
+                                nameZh: "交替仰臥起坐",
+                                nameEn: "Alternating Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["鍛鍊核心肌群兩側腹斜肌。"]
+                            },
+                            {
+                                id: "d2_ex12",
+                                nameZh: "雙腳夾啞鈴舉腿",
+                                nameEn: "Leg Raises (2–4 kg Dumbbell)",
+                                setsReps: "3–4 組",
+                                cues: ["雙腳夾 2–4 kg 啞鈴，全程維持下腹張力不借力。"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "day_3",
+                tabLabel: "肩・腿後・腹",
+                title: "肩膀、膕繩肌與腹肌",
+                subtitle: "Shoulders, Hamstrings & Abs",
+                methodTag: "3 正式組・組間休2分 (單臂休1.5分)",
+                warmup: "先拉伸胸肌、二頭肌腱、後三角、背闊附著點與上背頸部（降低斜方肌敏感度）。接著以 4→10 kg 進行 4 組無休息熱身循環：側平舉 8 次 + 前平舉 8 次 + 後三角飛鳥 8 次。",
+                groups: [
+                    {
+                        groupName: "肩膀訓練 (Shoulders — 後三角永遠最先練)",
+                        exercises: [
+                            {
+                                id: "d3_ex1",
+                                nameZh: "30° 俯臥後三角飛鳥（永遠最先練）",
+                                nameEn: "30° Lying Rear Delt Fly (Always First)",
+                                setsReps: "3 正式組 (Rest/Pause)",
+                                cues: [
+                                    "後三角決定肩膀形狀與挺拔姿態。先激活後三角再緩慢抬臂，頂端不抖動、用力擠壓。",
+                                    "即使在底部也要保持張力，灼熱感極強，切勿使用過重重量（可請搭檔輕觸後三角輔助發力感）。"
+                                ]
+                            },
+                            {
+                                id: "d3_ex2",
+                                nameZh: "錘式握法後三角飛鳥",
+                                nameEn: "Rear Delt Fly (Hammer Grip)",
+                                setsReps: "3 正式組 (Rest/Pause)",
+                                cues: [
+                                    "在同一張 30° 斜凳上改用掌心相對的錘式握法，使用稍輕重量。",
+                                    "避免向上爆發甩動（張力會跑去斜方肌與脖子），專門打造後三角肌峰。"
+                                ]
+                            },
+                            {
+                                id: "d3_ex3",
+                                nameZh: "站姿單臂側平舉（30° 斜凳支撐）",
+                                nameEn: "Stand Single-Arm Side Delt Raises",
+                                setsReps: "3 正式組 (Rest/Pause + 5次局部)",
+                                cues: [
+                                    "非訓練手扶 30° 斜凳穩定身體並微傾，緩慢抬起並在頂端擠壓；下放至身前但絕不超過腿部。",
+                                    "完成 Rest/Pause 組後，立刻加做 5 次短行程局部抬升（partial lifts）增加肩膀圓潤度。"
+                                ]
+                            },
+                            {
+                                id: "d3_ex4",
+                                nameZh: "站姿單臂側平舉（肘彎曲 90 度）",
+                                nameEn: "Standing Single-Arm Side Raises (90° Bent Arm)",
+                                setsReps: "3 正式組 (Rest/Pause)",
+                                cues: [
+                                    "原理與上個動作相同，但身體站得更直、手肘固定彎曲 90 度。",
+                                    "能在三角肌頂部建立厚實度，並創造出斜方肌與三角肌之間的清晰分離線。"
+                                ]
+                            },
+                            {
+                                id: "d3_ex5",
+                                nameZh: "史密斯機直立划船",
+                                nameEn: "Upright Row (Smith Machine)",
+                                setsReps: "3 正式組 (Rest/Pause)",
+                                cues: [
+                                    "握距略窄於肩寬；底部微前傾，引導雙肘朝天花板抬升，頂端微後仰減少斜方肌參與。",
+                                    "教練特意避開傳統前平舉，因為會干擾真劍佑的劍術特訓並增加肩峰撞擊風險。"
+                                ]
+                            },
+                            {
+                                id: "d3_ex6",
+                                nameZh: "史密斯機肩推（前傾 45 度）",
+                                nameEn: "Smith Machine Shoulder Press (45° Forward)",
+                                setsReps: "3 正式組 (Rest/Pause)",
+                                cues: [
+                                    "握距恰好等於肩寬；大拇指扣在槓下、手指張開（消除會啟動胸與三頭的出拳衝動）。",
+                                    "槓鈴僅需下降至下巴高度，向上推起時肘部不鎖死，全程保持流暢張力。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "膕繩肌訓練 (Hamstrings — 大腿後側)",
+                        exercises: [
+                            {
+                                id: "d3_ex7",
+                                nameZh: "臥姿膕繩肌彎舉",
+                                nameEn: "Lying Hamstring Curls",
+                                setsReps: "2–3 熱身 + 3 正式組",
+                                cues: [
+                                    "先伸展大腿後側，熱身 2–3 組後休 2 分鐘進入正式組。",
+                                    "啟動前先施加微幅張力，緩慢彎舉至完全收縮；底部肌肉不放鬆，立刻反向繼續動作。"
+                                ]
+                            },
+                            {
+                                id: "d3_ex8",
+                                nameZh: "直腿羅馬尼亞硬舉",
+                                nameEn: "Stiff-Leg Hamstring RDL",
+                                setsReps: "3 正式組 (適中訓練量)",
+                                cues: [
+                                    "穿平底鞋或不穿鞋，雙腳與髖同寬、握距與肩同寬。槓鈴緩慢降至膝蓋下方感受張力伸展。",
+                                    "僅使用膕繩肌發力拉回，頂端保持微前傾張力不完全站直（控制總量以維持特技爆發力與敏捷度）。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "腹肌訓練 (Abs)",
+                        exercises: [
+                            {
+                                id: "d3_ex9",
+                                nameZh: "BOSU 半圓平衡球仰臥起坐",
+                                nameEn: "Bosu Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["專注腹肌捲曲收縮，最大化核心張力。"]
+                            },
+                            {
+                                id: "d3_ex10",
+                                nameZh: "交替仰臥起坐",
+                                nameEn: "Alternating Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["鍛鍊核心肌群兩側腹斜肌。"]
+                            },
+                            {
+                                id: "d3_ex11",
+                                nameZh: "雙腳夾啞鈴舉腿",
+                                nameEn: "Leg Raises (2–4 kg Dumbbell)",
+                                setsReps: "3–4 組",
+                                cues: ["雙腳夾 2–4 kg 啞鈴，全程維持下腹張力不借力。"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "day_4",
+                tabLabel: "二頭・三頭",
+                title: "二頭肌與三頭肌（手臂日）",
+                subtitle: "Biceps, Triceps & Abs",
+                methodTag: "二頭/三頭交替・4 組正式組 (休2分)",
+                warmup: "先拉伸二頭肌腱、前三角、後三角、背闊與前臂（預防網球肘/高爾夫球肘），並用拇指按摩放鬆肘部肌腱。接著用 6–8 kg 啞鈴做「直立彎舉 10 次 + 錘式彎舉 10 次」連續 3 組不休息。",
+                groups: [
+                    {
+                        groupName: "手臂交替超級順序 (二頭肌 ↔ 三頭肌交替)",
+                        exercises: [
+                            {
+                                id: "d4_ex1",
+                                nameZh: "【二頭】牧師椅 Z 槓彎舉",
+                                nameEn: "Preacher Z-Bar Curls",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "座椅稍微調高讓身體微懸掛在椅墊上方（保護前臂肌腱附著點與肩部二頭長頭）。",
+                                    "手握內側 V 型彎曲底部且全程不滑動改變角度，預先收緊二頭後彎舉，頂端與底部皆不休息。"
+                                ]
+                            },
+                            {
+                                id: "d4_ex2",
+                                nameZh: "【三頭】斜凳纜線頭後三頭伸展 (30°)",
+                                nameEn: "Cable Overhead Tricep Extension (30° Bench)",
+                                setsReps: "先繩索下壓3x10熱身 + 4 正式組",
+                                cues: [
+                                    "先做 3 組 10 次繩索下壓熱身並按摩肘部肌腱。座椅設 30° 並使用微彎握把。",
+                                    "頂端肘部切勿完全鎖死——推至三頭最大伸展並維持張力，離心緩慢下放且絕不摔槓。"
+                                ]
+                            },
+                            {
+                                id: "d4_ex3",
+                                nameZh: "【二頭】坐姿啞鈴二頭彎舉 (30°)",
+                                nameEn: "Seated Dumbbell Bicep Curls (30° Bench)",
+                                setsReps: "4 正式組 (雙臂至極限 → 交替至15次)",
+                                cues: [
+                                    "椅背設 30°，彎舉時避免轉動手腕（保持固定角度減少慣性代償）。",
+                                    "先以雙臂同時彎舉做到極限，接著立刻改為左右交替彎舉，直到總次數達到 15 次。"
+                                ]
+                            },
+                            {
+                                id: "d4_ex4",
+                                nameZh: "【三頭】三頭肌壓索下壓",
+                                nameEn: "Tricep Pushdowns",
+                                setsReps: "2 組輕重量熱身 + 4 正式組",
+                                cues: [
+                                    "使用微彎握把且握距盡可能放寬，微後退並身體前傾，雙肘緊貼背闊肌。",
+                                    "朝「腳部方向」下壓（而非朝腿部壓），鎖定手腕且頂端手臂不要抬得太高。"
+                                ]
+                            },
+                            {
+                                id: "d4_ex5",
+                                nameZh: "【二頭】站姿啞鈴錘式彎舉",
+                                nameEn: "Standing Dumbbell Hammer Curls",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "真劍佑偏好雙膝抵住椅凳並微前傾以獲得穩定驅動力，避免身體前後甩動。",
+                                    "以雙臂錘式彎舉開始，頂端做「微幅內旋」以強調肱撓肌與二頭肌外側（長頭）厚度。"
+                                ]
+                            },
+                            {
+                                id: "d4_ex6",
+                                nameZh: "【三頭】三頭肌雙槓體撐",
+                                nameEn: "Tricep Dips",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "打造三頭肌「馬蹄形」線條利器。頂端微彎肘部起手，身體微前傾下沉至三頭深層拉伸。",
+                                    "受控推起、不反彈借力；絕不在底部休息（會過度拉伸二頭與胸肌肌腱）。"
+                                ]
+                            },
+                            {
+                                id: "d4_ex7",
+                                nameZh: "【二頭】站姿槓鈴彎舉",
+                                nameEn: "Standing Barbell Curl",
+                                setsReps: "4 正式組 (Rest/Pause)",
+                                cues: [
+                                    "握距約與乳頭同寬，開始前身體微前傾、手肘微彎建立預張力。",
+                                    "僅透過二頭肌收縮緩慢將槓鈴拉向下巴，保持穩固站姿，絕不往後仰借力。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "腹肌訓練 (Abs)",
+                        exercises: [
+                            {
+                                id: "d4_ex8",
+                                nameZh: "BOSU 半圓平衡球仰臥起坐",
+                                nameEn: "Bosu Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["專注腹肌捲曲收縮，最大化核心張力。"]
+                            },
+                            {
+                                id: "d4_ex9",
+                                nameZh: "交替仰臥起坐",
+                                nameEn: "Alternating Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["鍛鍊核心肌群兩側腹斜肌。"]
+                            },
+                            {
+                                id: "d4_ex10",
+                                nameZh: "雙腳夾啞鈴舉腿",
+                                nameEn: "Leg Raises (2–4 kg Dumbbell)",
+                                setsReps: "3–4 組",
+                                cues: ["雙腳夾 2–4 kg 啞鈴，全程維持下腹張力不借力。"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "day_5",
+                tabLabel: "股四頭・腹",
+                title: "股四頭肌與腹肌",
+                subtitle: "Quads & Abs",
+                methodTag: "4 組 × 12 次 (不用 Rest/Pause)・休 3–4 分",
+                warmup: "先伸展膕繩肌、下背與臀部，並使用狼牙滾筒對股四頭肌進行交叉纖維按摩（避免臀腿緊繃將膝蓋拉離正位）。強烈建議穿著舉重鞋穩定抓地並維持良好蹲姿。",
+                groups: [
+                    {
+                        groupName: "股四頭肌訓練 (Quads — 4組 × 12次・組間休 3–4 分鐘)",
+                        exercises: [
+                            {
+                                id: "d5_ex1",
+                                nameZh: "倒立蹬腿",
+                                nameEn: "Leg Press",
+                                setsReps: "2–4 漸進熱身 + 4 組 × 12 次",
+                                cues: [
+                                    "雙腳置中、與髖同寬、腳尖朝前（腳尖外展會把壓力轉移到內收肌）。熱身到達正式重量後先做 4 次適應。",
+                                    "下放前先將重量在股四頭上頂住 2 秒建立張力；不允許一路到底（避免重量死壓骨架與下背）。"
+                                ]
+                            },
+                            {
+                                id: "d5_ex2",
+                                nameZh: "窄站姿倒立蹬腿",
+                                nameEn: "Close Stance Leg Press",
+                                setsReps: "2 組熱身 + 4 組 × 12 次",
+                                cues: [
+                                    "雙腳位置比上一動作稍微偏高，雙腳間距大約與「胸肌同寬（pec-width）」。",
+                                    "專門針對股外側肌（打造寬闊腿型），向上推時膝蓋切勿完全鎖死（受控局部次數）。"
+                                ]
+                            },
+                            {
+                                id: "d5_ex3",
+                                nameZh: "腰帶深蹲",
+                                nameEn: "Belt Squat",
+                                setsReps: "3–4 組熱身 + 4 組 × 12 次",
+                                cues: [
+                                    "對膝蓋壓力極小的安全深蹲。雙腳與肩同寬、腳尖朝前、雙手握扶手、眼睛看前方（低頭會圓背）。",
+                                    "扣上腰帶提起頂住 2 秒再解開擋塊，緩慢下蹲至 90 度後僅用股四頭發力推回，全程不釋放張力。"
+                                ]
+                            },
+                            {
+                                id: "d5_ex4",
+                                nameZh: "踢腿機 / 腿伸展",
+                                nameEn: "Leg Extension",
+                                setsReps: "3 組熱身 + 4 組 × 12 次",
+                                cues: [
+                                    "座椅設定關鍵：膝蓋後側直接對齊座椅邊緣，背部緊貼靠墊。專門針對股內側肌（水滴肌）。",
+                                    "緩慢且受控地抬起重量，嚴禁向前甩踢或頂端過度伸展反彈，保持連續流暢。"
+                                ]
+                            },
+                            {
+                                id: "d5_ex5",
+                                nameZh: "外展機",
+                                nameEn: "Abductor Machine",
+                                setsReps: "適量組數 × 12 次",
+                                cues: [
+                                    "身體微微前傾，在受控狀態下向外擠壓，拉桿之間切勿撞擊或碰在一起。",
+                                    "絕不要開得過寬（這不是拉筋動作），因為真劍佑的特技演出需要維持極高敏捷度，因此採適量訓練。"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        groupName: "腹肌訓練 (Abs)",
+                        exercises: [
+                            {
+                                id: "d5_ex6",
+                                nameZh: "BOSU 半圓平衡球仰臥起坐",
+                                nameEn: "Bosu Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["專注腹肌捲曲收縮，最大化核心張力。"]
+                            },
+                            {
+                                id: "d5_ex7",
+                                nameZh: "交替仰臥起坐",
+                                nameEn: "Alternating Sit-Ups",
+                                setsReps: "3–4 組",
+                                cues: ["鍛鍊核心肌群兩側腹斜肌。"]
+                            },
+                            {
+                                id: "d5_ex8",
+                                nameZh: "雙腳夾啞鈴舉腿",
+                                nameEn: "Leg Raises (2–4 kg Dumbbell)",
+                                setsReps: "3–4 組",
+                                cues: ["雙腳夾 2–4 kg 啞鈴，全程維持下腹張力不借力。"]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function createDefaultZoroRoutine(customId = "routine_zoro_default") {
+            return {
+                id: customId,
+                name: "新田真劍佑 索隆備戰 5 日訓練課表",
+                badge1: "One Piece S2",
+                badge2: "Coach Lloyd Naicker",
+                activeDayIndex: 0,
+                days: JSON.parse(JSON.stringify(DEFAULT_WORKOUT_DAYS))
+            };
+        }
+
+        // 深度複製訓練日結構並賦予全新唯一 ID，避免多課表勾選衝突
+        function cloneDaysWithNewIds(days) {
+            const cloned = JSON.parse(JSON.stringify(days));
+            cloned.forEach((day, dIdx) => {
+                day.id = `day_${Date.now()}_${dIdx}_${Math.random().toString(36).slice(2, 6)}`;
+                (day.groups || []).forEach((g, gIdx) => {
+                    (g.exercises || []).forEach((ex, eIdx) => {
+                        ex.id = `ex_${Date.now()}_${dIdx}_${gIdx}_${eIdx}_${Math.random().toString(36).slice(2, 6)}`;
+                    });
+                });
+            });
+            return cloned;
+        }
+
+        // ==========================================
+        // 2. 狀態管理與 LocalStorage 持久化（相容舊版資料遷移）
+        // ==========================================
+        const STORAGE_KEY_ROUTINES_V3 = 'zoro_routines_store_v3';
+        const STORAGE_KEY_LEGACY_ROUTINE_V2 = 'zoro_custom_routine_v2';
+        const STORAGE_KEY_COMPLETED = 'zoro_workout_completed_v1';
+        const STORAGE_KEY_NOTES = 'zoro_workout_notes_v1';
+        const STORAGE_KEY_LEGACY_DAY_IDX = 'zoro_workout_active_day_idx_v2';
+
+        function loadStore() {
+            try {
+                const rawV3 = localStorage.getItem(STORAGE_KEY_ROUTINES_V3);
+                if (rawV3) {
+                    const parsed = JSON.parse(rawV3);
+                    if (parsed && Array.isArray(parsed.routines) && parsed.routines.length > 0) {
+                        return parsed;
+                    }
+                }
+                // 嘗試從 v2 舊版單一課表遷移
+                const rawV2 = localStorage.getItem(STORAGE_KEY_LEGACY_ROUTINE_V2);
+                if (rawV2) {
+                    const parsedV2 = JSON.parse(rawV2);
+                    if (Array.isArray(parsedV2) && parsedV2.length > 0) {
+                        const legacyIdx = parseInt(localStorage.getItem(STORAGE_KEY_LEGACY_DAY_IDX)) || 0;
+                        return {
+                            activeRoutineId: "routine_zoro_default",
+                            routines: [{
+                                id: "routine_zoro_default",
+                                name: "新田真劍佑 索隆備戰 5 日訓練課表",
+                                badge1: "One Piece S2",
+                                badge2: "Coach Lloyd Naicker",
+                                activeDayIndex: (legacyIdx >= 0 && legacyIdx < parsedV2.length) ? legacyIdx : 0,
+                                days: parsedV2
+                            }]
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn('讀取本機課表失敗，已載入預設課表:', e);
+            }
+            return {
+                activeRoutineId: "routine_zoro_default",
+                routines: [createDefaultZoroRoutine()]
+            };
+        }
+
+        let appStore = loadStore();
+        let completedState = JSON.parse(localStorage.getItem(STORAGE_KEY_COMPLETED)) || {};
+        let notesState = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES)) || {};
+        let isEditMode = false;
+
+        function getActiveRoutine() {
+            let found = appStore.routines.find(r => r.id === appStore.activeRoutineId);
+            if (!found) {
+                found = appStore.routines[0];
+                appStore.activeRoutineId = found.id;
+            }
+            if (!Array.isArray(found.days) || found.days.length === 0) {
+                found.days = [{
+                    id: 'day_' + Date.now(),
+                    tabLabel: 'Day 1',
+                    title: '第 1 天訓練',
+                    subtitle: 'Workout Day 1',
+                    methodTag: '自訂課表',
+                    warmup: '進行 2–3 組輕重量熱身。',
+                    groups: []
+                }];
+            }
+            if (typeof found.activeDayIndex !== 'number' || found.activeDayIndex < 0 || found.activeDayIndex >= found.days.length) {
+                found.activeDayIndex = 0;
+            }
+            return found;
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY_ROUTINES_V3, JSON.stringify(appStore));
+            localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify(completedState));
+            localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notesState));
+        }
+
+        // ==========================================
+        // 3. 多課表切換、新增與修改功能
+        // ==========================================
+        function renderRoutineHeaderAndSelector() {
+            const active = getActiveRoutine();
+            document.getElementById('headerRoutineTitle').textContent = active.name;
+            document.title = active.name;
+
+            const b1 = document.getElementById('headerBadge1');
+            const b2 = document.getElementById('headerBadge2');
+            if (active.badge1 && active.badge1.trim()) {
+                b1.textContent = active.badge1;
+                b1.classList.remove('hidden');
+            } else {
+                b1.classList.add('hidden');
+            }
+            if (active.badge2 && active.badge2.trim()) {
+                b2.textContent = active.badge2;
+                b2.classList.remove('hidden');
+            } else {
+                b2.classList.add('hidden');
+            }
+
+            const selector = document.getElementById('routineSelector');
+            selector.innerHTML = '';
+            appStore.routines.forEach(r => {
+                const opt = document.createElement('option');
+                opt.value = r.id;
+                opt.textContent = `${r.name} (${r.days.length} 日)`;
+                if (r.id === active.id) opt.selected = true;
+                selector.appendChild(opt);
+            });
+        }
+
+        function switchRoutine(routineId) {
+            appStore.activeRoutineId = routineId;
+            saveState();
+            renderAll();
+            const active = getActiveRoutine();
+            showToast(`已切換至「${active.name}」`);
+        }
+
+        // 新增課表彈窗
+        const createRoutineModal = document.getElementById('createRoutineModal');
+        const createRoutineForm = document.getElementById('createRoutineForm');
+
+        function openCreateRoutineModal() {
+            document.getElementById('newRoutineNameInput').value = '';
+            document.getElementById('newRoutineBadge1Input').value = '自訂課表';
+            document.getElementById('newRoutineBadge2Input').value = '';
+            document.getElementById('newRoutineSourceSelect').value = 'blank';
+            document.getElementById('newRoutineDaysCountInput').value = '3';
+            toggleBlankDaysInput();
+            createRoutineModal.classList.remove('hidden');
+            createRoutineModal.classList.add('flex');
+        }
+
+        function closeCreateRoutineModal() {
+            createRoutineModal.classList.add('hidden');
+            createRoutineModal.classList.remove('flex');
+        }
+
+        function toggleBlankDaysInput() {
+            const source = document.getElementById('newRoutineSourceSelect').value;
+            const wrapper = document.getElementById('blankDaysCountWrapper');
+            if (source === 'blank') {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        createRoutineForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newRoutineNameInput').value.trim();
+            const badge1 = document.getElementById('newRoutineBadge1Input').value.trim();
+            const badge2 = document.getElementById('newRoutineBadge2Input').value.trim();
+            const source = document.getElementById('newRoutineSourceSelect').value;
+            if (!name) return;
+
+            const newId = 'routine_' + Date.now();
+            let days = [];
+
+            if (source === 'blank') {
+                const count = Math.min(7, Math.max(1, parseInt(document.getElementById('newRoutineDaysCountInput').value) || 3));
+                for (let i = 1; i <= count; i++) {
+                    days.push({
+                        id: `day_${Date.now()}_${i}`,
+                        tabLabel: `Day ${i}`,
+                        title: `第 ${i} 天訓練`,
+                        subtitle: `Workout Day ${i}`,
+                        methodTag: "自訂組數與休息",
+                        warmup: "進行 2–3 組輕重量熱身，激活目標肌群。",
+                        groups: [{ groupName: "主要訓練動作", exercises: [] }]
+                    });
+                }
+            } else if (source === 'clone') {
+                days = cloneDaysWithNewIds(getActiveRoutine().days);
+            } else if (source === 'zoro') {
+                days = cloneDaysWithNewIds(DEFAULT_WORKOUT_DAYS);
+            }
+
+            appStore.routines.push({
+                id: newId,
+                name,
+                badge1,
+                badge2,
+                activeDayIndex: 0,
+                days
+            });
+            appStore.activeRoutineId = newId;
+            saveState();
+            closeCreateRoutineModal();
+
+            // 若是空白課表，貼心自動開啟編輯模式
+            if (source === 'blank' && !isEditMode) {
+                toggleEditMode();
+            } else {
+                renderAll();
+            }
+            showToast(`✅ 已建立新課表「${name}」`);
+        });
+
+        // 修改/管理目前課表彈窗
+        const editRoutineModal = document.getElementById('editRoutineModal');
+        const editRoutineForm = document.getElementById('editRoutineForm');
+
+        function openEditRoutineModal() {
+            const active = getActiveRoutine();
+            document.getElementById('editRoutineNameInput').value = active.name;
+            document.getElementById('editRoutineBadge1Input').value = active.badge1 || '';
+            document.getElementById('editRoutineBadge2Input').value = active.badge2 || '';
+
+            const delBtn = document.getElementById('deleteRoutineBtn');
+            if (appStore.routines.length > 1) {
+                delBtn.classList.remove('hidden');
+            } else {
+                delBtn.classList.add('hidden');
+            }
+
+            editRoutineModal.classList.remove('hidden');
+            editRoutineModal.classList.add('flex');
+        }
+
+        function closeEditRoutineModal() {
+            editRoutineModal.classList.add('hidden');
+            editRoutineModal.classList.remove('flex');
+        }
+
+        editRoutineForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const active = getActiveRoutine();
+            const name = document.getElementById('editRoutineNameInput').value.trim();
+            if (!name) return;
+            active.name = name;
+            active.badge1 = document.getElementById('editRoutineBadge1Input').value.trim();
+            active.badge2 = document.getElementById('editRoutineBadge2Input').value.trim();
+            saveState();
+            renderRoutineHeaderAndSelector();
+            closeEditRoutineModal();
+            showToast('已更新課表名稱與設定！');
+        });
+
+        function duplicateCurrentRoutine() {
+            const active = getActiveRoutine();
+            const newId = 'routine_' + Date.now();
+            const copyName = `${active.name} (副本)`;
+            appStore.routines.push({
+                id: newId,
+                name: copyName,
+                badge1: active.badge1 || '',
+                badge2: active.badge2 || '',
+                activeDayIndex: 0,
+                days: cloneDaysWithNewIds(active.days)
+            });
+            appStore.activeRoutineId = newId;
+            saveState();
+            closeEditRoutineModal();
+            renderAll();
+            showToast(`已複製並切換至「${copyName}」`);
+        }
+
+        function confirmDeleteCurrentRoutine() {
+            if (appStore.routines.length <= 1) return;
+            const active = getActiveRoutine();
+            closeEditRoutineModal();
+            openGenericConfirm(
+                '刪除此整份課表？',
+                `確定要刪除「${active.name}」及其內部所有訓練日與動作嗎？此操作無法復原。`,
+                () => {
+                    appStore.routines = appStore.routines.filter(r => r.id !== active.id);
+                    appStore.activeRoutineId = appStore.routines[0].id;
+                    saveState();
+                    renderAll();
+                    showToast(`已刪除課表「${active.name}」`);
+                }
+            );
+        }
+
+        // ==========================================
+        // 4. 編輯模式切換與 UI 狀態同步
+        // ==========================================
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('toggleEditModeBtn');
+            const label = document.getElementById('editModeLabel');
+            const banner = document.getElementById('editModeBanner');
+            const dayEditControls = document.getElementById('dayEditControls');
+            const addExerciseTopBar = document.getElementById('addExerciseTopBar');
+
+            if (isEditMode) {
+                btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-950/50 transition-all active:scale-95";
+                label.textContent = "編輯菜單：開";
+                banner.classList.remove('hidden');
+                dayEditControls.classList.remove('hidden');
+                addExerciseTopBar.classList.remove('hidden');
+            } else {
+                btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold border border-emerald-500/30 transition-all active:scale-95";
+                label.textContent = "編輯菜單：關";
+                banner.classList.add('hidden');
+                dayEditControls.classList.add('hidden');
+                addExerciseTopBar.classList.add('hidden');
+            }
+
+            renderDayTabs();
+            renderWorkoutContent();
+        }
+
+        // ==========================================
+        // 5. 課表分頁與主內容渲染
+        // ==========================================
+        function renderAll() {
+            renderRoutineHeaderAndSelector();
+            renderDayTabs();
+            renderWorkoutContent();
+        }
+
+        function selectDay(index) {
+            const active = getActiveRoutine();
+            active.activeDayIndex = index;
+            saveState();
+            renderDayTabs();
+            renderWorkoutContent();
+        }
+
+        function renderDayTabs() {
+            const active = getActiveRoutine();
+            const workoutDays = active.days;
+            const currentDayIndex = active.activeDayIndex;
+
+            const container = document.getElementById('dayTabsContainer');
+            container.innerHTML = '';
+
+            workoutDays.forEach((day, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => selectDay(idx);
+                const isSelected = idx === currentDayIndex;
+
+                btn.className = isSelected
+                    ? "flex-1 min-w-[76px] flex flex-col items-center justify-center py-2.5 px-2 sm:px-3 rounded-2xl border bg-gradient-to-b from-emerald-600 to-emerald-800 border-emerald-400 text-white shadow-lg shadow-emerald-950/60 transition-all active:scale-95"
+                    : "flex-1 min-w-[76px] flex flex-col items-center justify-center py-2.5 px-2 sm:px-3 rounded-2xl border bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800/80 hover:text-slate-200 transition-all active:scale-95";
+
+                btn.innerHTML = `
+                    <span class="text-xs sm:text-sm font-black">DAY ${idx + 1}</span>
+                    <span class="text-[11px] sm:text-xs font-medium mt-0.5 truncate max-w-full">${escapeHtml(day.tabLabel || day.title)}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (isEditMode) {
+                const addDayBtn = document.createElement('button');
+                addDayBtn.onclick = addNewDay;
+                addDayBtn.className = "min-w-[76px] flex flex-col items-center justify-center py-2.5 px-3 rounded-2xl border-2 border-dashed border-emerald-500/50 bg-emerald-950/20 hover:bg-emerald-900/30 text-emerald-400 transition-all active:scale-95 shrink-0";
+                addDayBtn.innerHTML = `
+                    <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" /></svg>
+                    <span class="text-[11px] font-bold">新增日</span>
+                `;
+                container.appendChild(addDayBtn);
+            }
+        }
+
+        function renderWorkoutContent() {
+            const active = getActiveRoutine();
+            const workoutDays = active.days;
+            const currentDayIndex = active.activeDayIndex;
+            const data = workoutDays[currentDayIndex];
+            if (!data) return;
+
+            const dayNum = currentDayIndex + 1;
+            document.getElementById('dayBadge').textContent = `DAY ${dayNum}`;
+            document.getElementById('addBtnDayNum').textContent = dayNum;
+            document.getElementById('dayMethodTag').textContent = data.methodTag || '自訂課表';
+            document.getElementById('dayTitle').textContent = data.title;
+            document.getElementById('daySubtitle').textContent = data.subtitle || '';
+            document.getElementById('warmupText').textContent = data.warmup || '無特別暖身備註（進入編輯模式可新增）';
+
+            // 控制編輯模式下的當日控制列按鈕狀態
+            document.getElementById('moveDayLeftBtn').disabled = (currentDayIndex === 0);
+            document.getElementById('moveDayRightBtn').disabled = (currentDayIndex === workoutDays.length - 1);
+            const deleteDayBtn = document.getElementById('deleteDayBtn');
+            if (isEditMode && workoutDays.length > 1) {
+                deleteDayBtn.classList.remove('hidden');
+            } else {
+                deleteDayBtn.classList.add('hidden');
+            }
+
+            const container = document.getElementById('exercisesContainer');
+            container.innerHTML = '';
+
+            let totalExercises = 0;
+            let completedCount = 0;
+
+            const nonEmptyGroups = (data.groups || []).filter(g => g.exercises && g.exercises.length > 0);
+
+            if (!data.groups || nonEmptyGroups.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-8 text-center">
+                        <p class="text-slate-400 text-sm mb-3">這一天目前還沒有任何訓練動作。</p>
+                        <button onclick="openExerciseModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all active:scale-95">
+                            + 立即新增第一個動作
+                        </button>
+                    </div>
+                `;
+                updateProgressUI(0, 0);
+                return;
+            }
+
+            data.groups.forEach((group, gIndex) => {
+                if (!group.exercises || group.exercises.length === 0) return;
+
+                const sectionEl = document.createElement('section');
+                sectionEl.className = "space-y-3";
+
+                const groupEditButtons = isEditMode ? `
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button onclick="moveGroup(${gIndex}, -1)" ${gIndex === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-slate-200 text-[11px] font-bold">↑</button>
+                        <button onclick="moveGroup(${gIndex}, 1)" ${gIndex === data.groups.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-slate-200 text-[11px] font-bold">↓</button>
+                        <button onclick="openGroupRenameModal(${gIndex})" class="px-2 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/30 text-[11px] font-bold">✎ 改分類名</button>
+                        <button onclick="openExerciseModal(null, null, ${gIndex})" class="px-2 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">＋ 加動作</button>
+                    </div>
+                ` : `
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+                        ${group.exercises.length} 個動作
+                    </span>
+                `;
+
+                const headerHtml = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-emerald-400 flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-emerald-500 inline-block"></span>
+                            ${escapeHtml(group.groupName)}
+                        </h3>
+                        ${groupEditButtons}
+                    </div>
+                `;
+                sectionEl.innerHTML = headerHtml;
+
+                const listDiv = document.createElement('div');
+                listDiv.className = "space-y-3";
+
+                group.exercises.forEach((ex, exIndex) => {
+                    totalExercises++;
+                    const isChecked = !!completedState[ex.id];
+                    if (isChecked) completedCount++;
+                    const savedNote = notesState[ex.id] || '';
+
+                    const card = document.createElement('div');
+                    card.id = `card-${ex.id}`;
+                    card.className = `rounded-2xl border p-4 transition-all duration-200 ${
+                        isEditMode
+                        ? 'bg-slate-900 border-amber-500/35 shadow-lg'
+                        : isChecked 
+                            ? 'bg-slate-900/50 border-emerald-500/40 opacity-80' 
+                            : 'bg-slate-900 border-slate-800 hover:border-slate-700 shadow-md'
+                    }`;
+
+                    const cuesListHtml = (ex.cues && ex.cues.length > 0)
+                        ? `<ul class="mt-3 space-y-1.5 bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+                            ${ex.cues.map(cue => `
+                                <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    <span class="text-amber-400 font-bold mt-0.5">•</span>
+                                    <span>${escapeHtml(cue)}</span>
+                                </li>
+                            `).join('')}
+                           </ul>`
+                        : '';
+
+                    const editControlsHtml = isEditMode ? `
+                        <div class="flex flex-wrap items-center justify-end gap-1.5 mt-3 pt-3 border-t border-slate-800">
+                            <button onclick="moveExercise(${gIndex}, ${exIndex}, -1)" ${exIndex === 0 ? 'disabled' : ''}
+                                class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-slate-200 text-xs font-bold flex items-center gap-1 transition-all" title="上移">
+                                ↑ 上移
+                            </button>
+                            <button onclick="moveExercise(${gIndex}, ${exIndex}, 1)" ${exIndex === group.exercises.length - 1 ? 'disabled' : ''}
+                                class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-slate-200 text-xs font-bold flex items-center gap-1 transition-all" title="下移">
+                                ↓ 下移
+                            </button>
+                            <button onclick="duplicateExercise(${gIndex}, ${exIndex})"
+                                class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1 transition-all">
+                                ❐ 複製
+                            </button>
+                            <button onclick="openExerciseModal(${gIndex}, ${exIndex})"
+                                class="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1 transition-all">
+                                ✎ 編輯動作
+                            </button>
+                            <button onclick="confirmDeleteExercise(${gIndex}, ${exIndex})"
+                                class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1 transition-all">
+                                ✕ 刪除
+                            </button>
+                        </div>
+                    ` : '';
+
+                    card.innerHTML = `
+                        <div class="flex items-start gap-3.5">
+                            <!-- 完成勾選框 -->
+                            <button onclick="toggleExercise('${ex.id}')" aria-label="標記完成 ${escapeHtml(ex.nameZh)}"
+                                class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-all active:scale-90 ${
+                                    isChecked
+                                    ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-md shadow-emerald-950'
+                                    : 'bg-slate-950 border-slate-600 hover:border-emerald-400 text-transparent'
+                                }">
+                                <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+
+                            <!-- 動作主體資訊 -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-extrabold tracking-tight ${isChecked && !isEditMode ? 'line-through text-slate-400' : 'text-white'}">
+                                            ${exIndex + 1}. ${escapeHtml(ex.nameZh)}
+                                        </h4>
+                                        ${ex.nameEn ? `<p class="text-xs font-medium text-slate-400">${escapeHtml(ex.nameEn)}</p>` : ''}
+                                    </div>
+                                    <span class="self-start sm:self-center px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-500/25 text-xs font-bold shrink-0">
+                                        ${escapeHtml(ex.setsReps)}
+                                    </span>
+                                </div>
+
+                                <!-- 動作要領與技巧 -->
+                                ${cuesListHtml}
+
+                                <!-- 重量/筆記快速紀錄欄 -->
+                                <div class="mt-3 flex items-center gap-2">
+                                    <label for="note-${ex.id}" class="text-xs font-bold text-slate-400 shrink-0 flex items-center gap-1">
+                                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                        </svg>
+                                        重量/筆記：
+                                    </label>
+                                    <input type="text" id="note-${ex.id}" value="${escapeHtml(savedNote)}"
+                                        oninput="updateExerciseNote('${ex.id}', this.value)"
+                                        placeholder="例如：20kg x 15+6次..."
+                                        class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-600 outline-none transition-all">
+                                </div>
+
+                                ${editControlsHtml}
+                            </div>
+                        </div>
+                    `;
+
+                    listDiv.appendChild(card);
+                });
+
+                sectionEl.appendChild(listDiv);
+                container.appendChild(sectionEl);
+            });
+
+            updateProgressUI(completedCount, totalExercises);
+        }
+
+        function toggleExercise(exId) {
+            completedState[exId] = !completedState[exId];
+            if (!completedState[exId]) {
+                delete completedState[exId];
+            }
+            saveState();
+            renderWorkoutContent();
+        }
+
+        function updateExerciseNote(exId, value) {
+            if (value.trim() === '') {
+                delete notesState[exId];
+            } else {
+                notesState[exId] = value;
+            }
+            saveState();
+        }
+
+        function updateProgressUI(completed, total) {
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `${completed} / ${total} 完成 (${percentage}%)`;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==========================================
+        // 6. 動作、分類與訓練日 CRUD 功能
+        // ==========================================
+        const exerciseModal = document.getElementById('exerciseModal');
+        const exerciseForm = document.getElementById('exerciseForm');
+
+        function openExerciseModal(gIndex = null, exIndex = null, presetGroupIndex = null) {
+            const active = getActiveRoutine();
+            const data = active.days[active.activeDayIndex];
+            const datalist = document.getElementById('existingGroupsList');
+            datalist.innerHTML = '';
+            (data.groups || []).forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.groupName;
+                datalist.appendChild(opt);
+            });
+
+            if (gIndex !== null && exIndex !== null) {
+                const group = data.groups[gIndex];
+                const ex = group.exercises[exIndex];
+                document.getElementById('exerciseModalTitle').textContent = '編輯訓練動作';
+                document.getElementById('editExId').value = ex.id;
+                document.getElementById('editExOrigGroup').value = gIndex;
+                document.getElementById('exGroupInput').value = group.groupName;
+                document.getElementById('exNameZhInput').value = ex.nameZh;
+                document.getElementById('exNameEnInput').value = ex.nameEn || '';
+                document.getElementById('exSetsRepsInput').value = ex.setsReps;
+                document.getElementById('exCuesInput').value = (ex.cues || []).join('\n');
+            } else {
+                document.getElementById('exerciseModalTitle').textContent = `在 Day ${active.activeDayIndex + 1} 新增動作`;
+                document.getElementById('editExId').value = '';
+                document.getElementById('editExOrigGroup').value = '';
+                let defaultGroup = '主要訓練動作';
+                if (presetGroupIndex !== null && data.groups[presetGroupIndex]) {
+                    defaultGroup = data.groups[presetGroupIndex].groupName;
+                } else if (data.groups && data.groups.length > 0) {
+                    defaultGroup = data.groups[0].groupName;
+                }
+                document.getElementById('exGroupInput').value = defaultGroup;
+                document.getElementById('exNameZhInput').value = '';
+                document.getElementById('exNameEnInput').value = '';
+                document.getElementById('exSetsRepsInput').value = '4 組 × 12 次';
+                document.getElementById('exCuesInput').value = '';
+            }
+
+            exerciseModal.classList.remove('hidden');
+            exerciseModal.classList.add('flex');
+        }
+
+        function closeExerciseModal() {
+            exerciseModal.classList.add('hidden');
+            exerciseModal.classList.remove('flex');
+        }
+
+        exerciseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const active = getActiveRoutine();
+            const data = active.days[active.activeDayIndex];
+            if (!data.groups) data.groups = [];
+
+            const exId = document.getElementById('editExId').value;
+            const groupName = document.getElementById('exGroupInput').value.trim();
+            const nameZh = document.getElementById('exNameZhInput').value.trim();
+            const nameEn = document.getElementById('exNameEnInput').value.trim();
+            const setsReps = document.getElementById('exSetsRepsInput').value.trim();
+            const cuesRaw = document.getElementById('exCuesInput').value;
+            const cues = cuesRaw.split('\n').map(line => line.trim()).filter(line => line !== '');
+
+            if (!groupName || !nameZh || !setsReps) return;
+
+            if (exId) {
+                const origGIndex = parseInt(document.getElementById('editExOrigGroup').value);
+                const origGroup = data.groups[origGIndex];
+                const exIdx = origGroup.exercises.findIndex(item => item.id === exId);
+
+                if (origGroup.groupName === groupName && exIdx !== -1) {
+                    origGroup.exercises[exIdx] = { id: exId, nameZh, nameEn, setsReps, cues };
+                } else {
+                    if (exIdx !== -1) origGroup.exercises.splice(exIdx, 1);
+                    if (origGroup.exercises.length === 0) data.groups.splice(origGIndex, 1);
+
+                    let targetGroup = data.groups.find(g => g.groupName === groupName);
+                    if (!targetGroup) {
+                        targetGroup = { groupName, exercises: [] };
+                        data.groups.push(targetGroup);
+                    }
+                    targetGroup.exercises.push({ id: exId, nameZh, nameEn, setsReps, cues });
+                }
+                showToast(`已更新動作「${nameZh}」`);
+            } else {
+                const newId = `custom_ex_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                let targetGroup = data.groups.find(g => g.groupName === groupName);
+                if (!targetGroup) {
+                    targetGroup = { groupName, exercises: [] };
+                    data.groups.push(targetGroup);
+                }
+                targetGroup.exercises.push({ id: newId, nameZh, nameEn, setsReps, cues });
+                showToast(`已新增動作「${nameZh}」`);
+            }
+
+            saveState();
+            renderWorkoutContent();
+            closeExerciseModal();
+        });
+
+        function moveExercise(gIndex, exIndex, direction) {
+            const active = getActiveRoutine();
+            const group = active.days[active.activeDayIndex].groups[gIndex];
+            const targetIndex = exIndex + direction;
+            if (targetIndex < 0 || targetIndex >= group.exercises.length) return;
+
+            const temp = group.exercises[exIndex];
+            group.exercises[exIndex] = group.exercises[targetIndex];
+            group.exercises[targetIndex] = temp;
+
+            saveState();
+            renderWorkoutContent();
+        }
+
+        function duplicateExercise(gIndex, exIndex) {
+            const active = getActiveRoutine();
+            const group = active.days[active.activeDayIndex].groups[gIndex];
+            const orig = group.exercises[exIndex];
+            const cloned = JSON.parse(JSON.stringify(orig));
+            cloned.id = `custom_ex_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+            cloned.nameZh = `${orig.nameZh} (複製)`;
+            group.exercises.splice(exIndex + 1, 0, cloned);
+            saveState();
+            renderWorkoutContent();
+            showToast(`已複製「${orig.nameZh}」`);
+        }
+
+        function confirmDeleteExercise(gIndex, exIndex) {
+            const active = getActiveRoutine();
+            const day = active.days[active.activeDayIndex];
+            const group = day.groups[gIndex];
+            const ex = group.exercises[exIndex];
+            openGenericConfirm(
+                '刪除訓練動作？',
+                `確定要從課表中刪除「${ex.nameZh}」嗎？`,
+                () => {
+                    group.exercises.splice(exIndex, 1);
+                    if (group.exercises.length === 0) {
+                        day.groups.splice(gIndex, 1);
+                    }
+                    delete completedState[ex.id];
+                    saveState();
+                    renderWorkoutContent();
+                    showToast(`已刪除「${ex.nameZh}」`);
+                }
+            );
+        }
+
+        // 肌群分類改名與上下調整
+        function moveGroup(gIndex, direction) {
+            const active = getActiveRoutine();
+            const groups = active.days[active.activeDayIndex].groups;
+            const target = gIndex + direction;
+            if (target < 0 || target >= groups.length) return;
+
+            const temp = groups[gIndex];
+            groups[gIndex] = groups[target];
+            groups[target] = temp;
+            saveState();
+            renderWorkoutContent();
+        }
+
+        const groupRenameModal = document.getElementById('groupRenameModal');
+        const groupRenameForm = document.getElementById('groupRenameForm');
+
+        function openGroupRenameModal(gIndex) {
+            const active = getActiveRoutine();
+            const group = active.days[active.activeDayIndex].groups[gIndex];
+            document.getElementById('renameGroupIndex').value = gIndex;
+            document.getElementById('renameGroupInput').value = group.groupName;
+            groupRenameModal.classList.remove('hidden');
+            groupRenameModal.classList.add('flex');
+        }
+
+        function closeGroupRenameModal() {
+            groupRenameModal.classList.add('hidden');
+            groupRenameModal.classList.remove('flex');
+        }
+
+        groupRenameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const active = getActiveRoutine();
+            const gIndex = parseInt(document.getElementById('renameGroupIndex').value);
+            const newName = document.getElementById('renameGroupInput').value.trim();
+            if (!newName) return;
+
+            active.days[active.activeDayIndex].groups[gIndex].groupName = newName;
+            saveState();
+            renderWorkoutContent();
+            closeGroupRenameModal();
+            showToast(`已修改分類名稱為「${newName}」`);
+        });
+
+        // 編輯當日標題與暖身資訊
+        const dayInfoModal = document.getElementById('dayInfoModal');
+        const dayInfoForm = document.getElementById('dayInfoForm');
+
+        function openDayInfoModal() {
+            const active = getActiveRoutine();
+            const data = active.days[active.activeDayIndex];
+            document.getElementById('dayInfoModalNum').textContent = active.activeDayIndex + 1;
+            document.getElementById('dayTabLabelInput').value = data.tabLabel || '';
+            document.getElementById('dayMethodTagInput').value = data.methodTag || '';
+            document.getElementById('dayTitleInput').value = data.title || '';
+            document.getElementById('daySubtitleInput').value = data.subtitle || '';
+            document.getElementById('dayWarmupInput').value = data.warmup || '';
+
+            dayInfoModal.classList.remove('hidden');
+            dayInfoModal.classList.add('flex');
+        }
+
+        function closeDayInfoModal() {
+            dayInfoModal.classList.add('hidden');
+            dayInfoModal.classList.remove('flex');
+        }
+
+        dayInfoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const active = getActiveRoutine();
+            const data = active.days[active.activeDayIndex];
+            data.tabLabel = document.getElementById('dayTabLabelInput').value.trim();
+            data.methodTag = document.getElementById('dayMethodTagInput').value.trim();
+            data.title = document.getElementById('dayTitleInput').value.trim();
+            data.subtitle = document.getElementById('daySubtitleInput').value.trim();
+            data.warmup = document.getElementById('dayWarmupInput').value.trim();
+
+            saveState();
+            renderDayTabs();
+            renderWorkoutContent();
+            closeDayInfoModal();
+            showToast(`已儲存 Day ${active.activeDayIndex + 1} 設定！`);
+        });
+
+        // 新增 / 複製 / 移動 / 刪除訓練日
+        function addNewDay() {
+            const active = getActiveRoutine();
+            const newDayNum = active.days.length + 1;
+            active.days.push({
+                id: 'custom_day_' + Date.now(),
+                tabLabel: `自訂 Day ${newDayNum}`,
+                title: `第 ${newDayNum} 天自訂訓練`,
+                subtitle: `Custom Workout Day ${newDayNum}`,
+                methodTag: "自訂組數與休息",
+                warmup: "進行 2–3 組輕重量動態熱身，激活目標肌群。",
+                groups: [
+                    {
+                        groupName: "主要訓練動作",
+                        exercises: []
+                    }
+                ]
+            });
+            active.activeDayIndex = active.days.length - 1;
+            saveState();
+            renderRoutineHeaderAndSelector();
+            renderDayTabs();
+            renderWorkoutContent();
+            showToast(`已新增 Day ${newDayNum}！`);
+        }
+
+        function duplicateCurrentDay() {
+            const active = getActiveRoutine();
+            const currDay = active.days[active.activeDayIndex];
+            const clonedDay = cloneDaysWithNewIds([currDay])[0];
+            clonedDay.title = `${currDay.title} (複製)`;
+            active.days.splice(active.activeDayIndex + 1, 0, clonedDay);
+            active.activeDayIndex = active.activeDayIndex + 1;
+            saveState();
+            renderRoutineHeaderAndSelector();
+            renderDayTabs();
+            renderWorkoutContent();
+            showToast(`已複製訓練日並切換至 Day ${active.activeDayIndex + 1}！`);
+        }
+
+        function moveDay(direction) {
+            const active = getActiveRoutine();
+            const idx = active.activeDayIndex;
+            const target = idx + direction;
+            if (target < 0 || target >= active.days.length) return;
+
+            const temp = active.days[idx];
+            active.days[idx] = active.days[target];
+            active.days[target] = temp;
+            active.activeDayIndex = target;
+
+            saveState();
+            renderDayTabs();
+            renderWorkoutContent();
+        }
+
+        function confirmDeleteCurrentDay() {
+            const active = getActiveRoutine();
+            if (active.days.length <= 1) return;
+            const dayName = active.days[active.activeDayIndex].title;
+            openGenericConfirm(
+                `刪除 Day ${active.activeDayIndex + 1}？`,
+                `確定要刪除「Day ${active.activeDayIndex + 1}：${dayName}」及其內部所有動作嗎？此操作無法復原。`,
+                () => {
+                    active.days.splice(active.activeDayIndex, 1);
+                    if (active.activeDayIndex >= active.days.length) {
+                        active.activeDayIndex = active.days.length - 1;
+                    }
+                    saveState();
+                    renderRoutineHeaderAndSelector();
+                    renderDayTabs();
+                    renderWorkoutContent();
+                    showToast('已刪除該訓練日！');
+                }
+            );
+        }
+
+        // 匯入一份新的索隆預設課表（不覆蓋其他自訂課表）
+        function openResetDefaultModal() {
+            openGenericConfirm(
+                '匯入索隆預設 5 日課表？',
+                '這將會新增一份完整原始的「新田真劍佑 索隆備戰 5 日訓練課表」並切換過去（你原本的自訂課表與筆記都會安全保留）。',
+                () => {
+                    const newZoro = createDefaultZoroRoutine(`routine_zoro_${Date.now()}`);
+                    newZoro.days = cloneDaysWithNewIds(DEFAULT_WORKOUT_DAYS);
+                    appStore.routines.push(newZoro);
+                    appStore.activeRoutineId = newZoro.id;
+                    saveState();
+                    renderAll();
+                    showToast('已匯入全新一份索隆預設 5 日課表！');
+                }
+            );
+        }
+
+        // ==========================================
+        // 7. JSON 備份與還原功能（向下相容舊格式）
+        // ==========================================
+        const backupModal = document.getElementById('backupModal');
+        const backupJsonTextarea = document.getElementById('backupJsonTextarea');
+
+        function openBackupModal() {
+            const exportPayload = {
+                version: 3,
+                activeRoutineId: appStore.activeRoutineId,
+                routines: appStore.routines,
+                notes: notesState
+            };
+            backupJsonTextarea.value = JSON.stringify(exportPayload, null, 2);
+            backupModal.classList.remove('hidden');
+            backupModal.classList.add('flex');
+        }
+
+        function closeBackupModal() {
+            backupModal.classList.add('hidden');
+            backupModal.classList.remove('flex');
+        }
+
+        async function copyWorkoutJson() {
+            const text = backupJsonTextarea.value;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    backupJsonTextarea.select();
+                    document.execCommand('copy');
+                }
+                showToast('已複製課表 JSON 到剪貼簿！');
+            } catch (err) {
+                backupJsonTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('已複製課表 JSON 到剪貼簿！');
+                } catch (e) {
+                    showToast('複製失敗，請手動全選文字複製。');
+                }
+            }
+        }
+
+        function downloadWorkoutJson() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(backupJsonTextarea.value);
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `workout_routines_backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast('已下載 JSON 備份檔！');
+        }
+
+        function importWorkoutJson(mode) {
+            try {
+                const parsed = JSON.parse(backupJsonTextarea.value);
+                let incomingRoutines = [];
+
+                if (parsed && parsed.version === 3 && Array.isArray(parsed.routines)) {
+                    incomingRoutines = parsed.routines;
+                } else if (Array.isArray(parsed)) {
+                    incomingRoutines = [{
+                        id: 'imported_' + Date.now(),
+                        name: '匯入的自訂課表',
+                        badge1: 'Imported',
+                        badge2: '',
+                        activeDayIndex: 0,
+                        days: parsed
+                    }];
+                } else if (parsed && Array.isArray(parsed.routine)) {
+                    incomingRoutines = [{
+                        id: 'imported_' + Date.now(),
+                        name: '匯入的課表',
+                        badge1: 'Imported',
+                        badge2: '',
+                        activeDayIndex: 0,
+                        days: parsed.routine
+                    }];
+                } else {
+                    throw new Error('格式不符');
+                }
+
+                if (incomingRoutines.length === 0) throw new Error('課表不能為空');
+
+                if (parsed && parsed.notes && typeof parsed.notes === 'object') {
+                    notesState = { ...notesState, ...parsed.notes };
+                }
+
+                if (mode === 'overwrite') {
+                    appStore.routines = incomingRoutines;
+                    appStore.activeRoutineId = incomingRoutines[0].id;
+                    showToast('✅ 已覆蓋並還原全部課表！');
+                } else {
+                    incomingRoutines.forEach((r, idx) => {
+                        const newId = `routine_${Date.now()}_${idx}`;
+                        appStore.routines.push({
+                            ...r,
+                            id: newId,
+                            activeDayIndex: 0,
+                            days: cloneDaysWithNewIds(r.days)
+                        });
+                        if (idx === 0) appStore.activeRoutineId = newId;
+                    });
+                    showToast(`✅ 已成功匯入 ${incomingRoutines.length} 份課表！`);
+                }
+
+                saveState();
+                renderAll();
+                closeBackupModal();
+            } catch (e) {
+                showToast('❌ JSON 格式錯誤，請檢查內容後再試！');
+            }
+        }
+
+        // ==========================================
+        // 8. 訓練核心原則收合控制
+        // ==========================================
+        const togglePrinciplesBtn = document.getElementById('togglePrinciplesBtn');
+        const principlesPanel = document.getElementById('principlesPanel');
+        const principlesChevron = document.getElementById('principlesChevron');
+
+        togglePrinciplesBtn.addEventListener('click', () => {
+            const isHidden = principlesPanel.classList.contains('hidden');
+            if (isHidden) {
+                principlesPanel.classList.remove('hidden');
+                principlesChevron.classList.add('rotate-180');
+            } else {
+                principlesPanel.classList.add('hidden');
+                principlesChevron.classList.remove('rotate-180');
+            }
+        });
+
+        // ==========================================
+        // 9. 通用自訂確認 Modal 邏輯
+        // ==========================================
+        const confirmModal = document.getElementById('confirmModal');
+        const resetDayBtn = document.getElementById('resetDayBtn');
+        const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+        const executeConfirmBtn = document.getElementById('executeConfirmBtn');
+        let pendingConfirmCallback = null;
+
+        function openGenericConfirm(title, desc, onConfirm) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalDesc').textContent = desc;
+            pendingConfirmCallback = onConfirm;
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+            pendingConfirmCallback = null;
+        }
+
+        resetDayBtn.addEventListener('click', () => {
+            const active = getActiveRoutine();
+            const data = active.days[active.activeDayIndex];
+            openGenericConfirm(
+                '重置今日訓練進度？',
+                `這將會清除 Day ${active.activeDayIndex + 1}（${data.title}）所有已勾選的動作狀態（已輸入的重量筆記將會保留）。`,
+                () => {
+                    (data.groups || []).forEach(group => {
+                        (group.exercises || []).forEach(ex => {
+                            delete completedState[ex.id];
+                        });
+                    });
+                    saveState();
+                    renderWorkoutContent();
+                    showToast(`已重置 Day ${active.activeDayIndex + 1} 的完成進度！`);
+                }
+            );
+        });
+
+        cancelConfirmBtn.addEventListener('click', closeConfirmModal);
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) closeConfirmModal();
+        });
+
+        executeConfirmBtn.addEventListener('click', () => {
+            if (typeof pendingConfirmCallback === 'function') {
+                pendingConfirmCallback();
+            }
+            closeConfirmModal();
+        });
+
+        // ==========================================
+        // 10. 內建 Rest/Pause 與組間休息計時器 + 音效提醒
+        // ==========================================
+        let timerPresetSeconds = 20;
+        let timerRemainingSeconds = 20;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let currentTimerLabel = 'Rest/Pause 20秒';
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
+        const timerResetBtn = document.getElementById('timerResetBtn');
+        const timerBtnLabel = document.getElementById('timerBtnLabel');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const timerStatusDot = document.getElementById('timerStatusDot');
+        const timerBar = document.getElementById('timerBar');
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerDisplay() {
+            timerDisplay.textContent = formatTime(timerRemainingSeconds);
+            if (timerRemainingSeconds <= 5 && timerRemainingSeconds > 0 && isTimerRunning) {
+                timerDisplay.classList.add('text-amber-400');
+                timerDisplay.classList.remove('text-white');
+            } else {
+                timerDisplay.classList.remove('text-amber-400');
+                timerDisplay.classList.add('text-white');
+            }
+        }
+
+        function setTimerPreset(seconds, label) {
+            stopTimer();
+            timerPresetSeconds = seconds;
+            timerRemainingSeconds = seconds;
+            currentTimerLabel = label;
+            updateTimerDisplay();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (isTimerRunning) return;
+            if (timerRemainingSeconds <= 0) {
+                timerRemainingSeconds = timerPresetSeconds;
+            }
+            isTimerRunning = true;
+            timerBtnLabel.textContent = '暫停';
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+            timerStartPauseBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+            timerStartPauseBtn.classList.add('bg-amber-600', 'hover:bg-amber-500');
+            timerStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+
+            timerInterval = setInterval(() => {
+                timerRemainingSeconds--;
+                updateTimerDisplay();
+
+                if (timerRemainingSeconds <= 0) {
+                    stopTimer();
+                    onTimerComplete();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerBtnLabel.textContent = '開始';
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+            timerStartPauseBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            timerStartPauseBtn.classList.remove('bg-amber-600', 'hover:bg-amber-500');
+            timerStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerRemainingSeconds = timerPresetSeconds;
+            updateTimerDisplay();
+        }
+
+        function playBeepAlert() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const playTone = (freq, startTime, duration) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(0.25, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                };
+                const now = ctx.currentTime;
+                playTone(880, now, 0.15);
+                playTone(880, now + 0.2, 0.15);
+                playTone(1174.66, now + 0.4, 0.35);
+            } catch (e) {
+                console.warn('AudioContext playback blocked or unsupported:', e);
+            }
+        }
+
+        function onTimerComplete() {
+            playBeepAlert();
+            timerBar.classList.add('bg-emerald-950');
+            setTimeout(() => timerBar.classList.remove('bg-emerald-950'), 400);
+            setTimeout(() => timerBar.classList.add('bg-emerald-950'), 800);
+            setTimeout(() => timerBar.classList.remove('bg-emerald-950'), 1200);
+
+            showToast(`⏰ ${currentTimerLabel} 結束！立刻進入下一組！`);
+        }
+
+        timerStartPauseBtn.addEventListener('click', () => {
+            if (isTimerRunning) {
+                stopTimer();
+            } else {
+                startTimer();
+            }
+        });
+
+        timerResetBtn.addEventListener('click', resetTimer);
+
+        // ==========================================
+        // 11. Toast 提示通知
+        // ==========================================
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // ==========================================
+        // 12. 初始化應用程式
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            updateTimerDisplay();
+        });
+    </script>
+</body>
+</html>
